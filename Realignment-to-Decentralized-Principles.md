@@ -44,6 +44,14 @@ Fully revised for decentralization: Use Fleek/Pinata for hosting (CIDs instead o
 
 ## System Architecture Diagram
 
+# Physical View: Detailed Implementation Parameters
+
+## Decentralized Infrastructure Architecture
+
+Fully revised for decentralization: Use Fleek/Pinata for hosting (CIDs instead of ARNs/IPs), IPFS Cluster for orchestration, and self-managed nodes for sovereignty. Manageability via simple CLI tools (e.g., ipfs add/deploy). No external vendors—run on local/community hardware or Akash-like networks for distributed compute.
+
+## System Architecture Diagram
+
 ```mermaid
 graph TD
     A[User Device: Any Peer Node] -->|IPFS Gateway Access| B[Content Load Balancer]
@@ -61,5 +69,178 @@ graph TD
     %% Styling for clarity
     class A,B,C,D,E,F,G,H,I,J,K default-node
     classDef default-node fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+Component Specifications
+1. User Access Layer
+User Device: Any peer node with IPFS capability
+
+Access Point: IPFS Gateway (https://ipfs.io/ipfs/)
+
+Requirements: Standard web browser or IPFS desktop client
+
+2. Load Balancing & Distribution
+Component: HAProxy on Local Node
+
+Configuration: haproxy.cfg with peer endpoints
+
+Function: P2P content distribution and load balancing
+
+3. IPFS Cluster Infrastructure
+Version: IPFS Cluster 1.0.5
+
+Nodes: Self-hosted on Raspberry Pi/PCs
+
+Security: Swarm Key PSK at /key/swarm/psk/1.0.0/...
+
+Orchestration: Automated pinning and replication
+
+4. Backend Services
+Runtime: Node.js v20
+
+Content ID: CID: Qm... (Pinned via Pinata CLI)
+
+Environment: IPFS_API=/ip4/127.0.0.1/tcp/5001
+
+Database: OrbitDB with PubSub for real-time updates
+
+5. Storage Layer
+IPFS Version: v0.24
+
+Database CID: bafy...
+
+Architecture: Multi-tenant via sharding
+
+Persistence: Backed by Filecoin storage deals
+
+6. Identity Services
+DIDKit: Version 0.3
+
+Veramo: Version 5 framework
+
+Resolver: ipfs://Qm... (Uniresolver Daemon on Local)
+
+Function: Decentralized identity management
+
+7. Blockchain Integration
+Client: Geth v1.13 Light Mode
+
+Network: Ethereum (or Polygon for cost efficiency)
+
+Peer Address: /ip4/192.168.1.100/tcp/30303/p2p/...
+
+Connectivity: Swarm-based peer discovery
+
+Operational Components
+CI/CD Pipeline
+Platform: GitHub Actions
+
+Workflow: .github/workflows/ipfs-deploy.yml
+
+Secrets: PINATA_API_KEY for remote pinning
+
+Process: Automated ipfs add & pin operations
+
+Monitoring Stack
+Metrics: Prometheus v2.53 Exporter for IPFS
+
+Dashboard: Grafana v11.2 (CID: Qm...)
+
+Alerting: Latency > 1s via Local SMTP
+
+Visibility: Real-time node performance monitoring
+
+Secrets Management
+Storage: Local Vault or OrbitDB
+
+Paths: /did/keys (Encrypted with User Wallets)
+
+Security: End-to-end encryption for sensitive data
+
+Automation Engine
+Platform: n8n Local Instance
+
+Authentication: JWT tokens
+
+Webhook: http://localhost:5678/webhook
+
+Function: Workflow automation and orchestration
+
+Deployment Specifications
+Hardware Requirements
+text
+Minimum Node Specifications:
+- Raspberry Pi 4 (4GB+ RAM) or equivalent PC
+- 500GB+ SSD storage
+- Reliable internet connection
+- Static IP or dynamic DNS setup
+Network Configuration
+bash
+# IPFS Swarm Configuration
+ipfs config Addresses.Swarm [
+  "/ip4/0.0.0.0/tcp/4001",
+  "/ip6/::/tcp/4001",
+  "/ip4/0.0.0.0/udp/4001/quic",
+  "/ip6/::/udp/4001/quic"
+]
+
+# Cluster Peer Configuration
+ipfs-cluster-service init --consensus crdt
+CLI Management Tools
+bash
+# Content Deployment
+ipfs add -r ./build --pin=true
+ipfs-cluster-ctl pin add <CID> --name "frontend-build"
+
+# Node Management
+ipfs-cluster-ctl status
+ipfs stats bw
+ipfs repo stat
+Sovereign Operations
+No External Dependencies
+Hosting: Fleek/Pinata for redundancy only
+
+Compute: Local hardware or Akash Network
+
+Storage: IPFS Cluster with Filecoin backup
+
+Identity: Self-sovereign DID management
+
+Community Deployment Options
+Local Hardware: Raspberry Pi clusters
+
+Akash Network: Distributed cloud compute
+
+Community Nodes: Volunteer-operated infrastructure
+
+Hybrid Approach: Mixed deployment for resilience
+
+Management Simplicity
+Deployment: ipfs add/deploy commands
+
+Updates: CID-based content addressing
+
+Scaling: Add more peer nodes to cluster
+
+Monitoring: Built-in Prometheus metrics
+
+Security Implementation
+Access Control
+Swarm Keys: Pre-shared keys for private networks
+
+API Security: JWT tokens for service authentication
+
+Secret Encryption: User wallet-based encryption
+
+Network Isolation: Private IPFS swarm configuration
+
+Data Protection
+Content Addressing: Immutable CIDs
+
+Encryption: End-to-end for sensitive data
+
+Backup: Filecoin deals for persistence
+
+Recovery: Multi-node cluster replication
+
+This physical architecture ensures complete decentralization while maintaining operational simplicity through standardized CLI tools and community-operated infrastructure.
 
 This setup ensures full sovereignty (users control their DID keys and data pins), decentralization (no central servers—rely on IPFS swarm), and manageability (simple commands like `ipfs pin add` for updates, with GitHub for versioned configs). Total costs near-zero beyond hardware/electricity. If we need a hybrid for initial testing, Akash Network offers decentralized compute leasing—let me know for a quick setup script.
