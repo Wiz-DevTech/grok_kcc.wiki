@@ -124,7 +124,7 @@ graph TD
     E --> F[Post AI Summary as Comment]
     F --> G[ClickUp Brain: Suggest Next Task]
     G --> H[Auto-Create Subtask]
-
+```
 **Example Automation Flow**:
 > When **Phase 2 task "Refactor Auth Module"** is marked **Done** →  
 > → GitHub Action calls ClickUp API →  
