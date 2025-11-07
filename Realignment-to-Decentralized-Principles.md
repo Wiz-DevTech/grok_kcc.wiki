@@ -36,18 +36,30 @@ graph LR
 
 Fully revised for decentralization: Use Fleek/Pinata for hosting (CIDs instead of ARNs/IPs), IPFS Cluster for orchestration, and self-managed nodes for sovereignty. Manageability via simple CLI tools (e.g., ipfs add/deploy). No external vendors—run on local/community hardware or Akash-like networks for distributed compute.
 
+# Physical View: Detailed Implementation Parameters
+
+## Decentralized Infrastructure Architecture
+
+Fully revised for decentralization: Use Fleek/Pinata for hosting (CIDs instead of ARNs/IPs), IPFS Cluster for orchestration, and self-managed nodes for sovereignty. Manageability via simple CLI tools (e.g., ipfs add/deploy). No external vendors—run on local/community hardware or Akash-like networks for distributed compute.
+
+## System Architecture Diagram
+
 ```mermaid
 graph TD
-    A[User Device: Any Peer Node] -->|IPFS Gateway: https://ipfs.io/ipfs/| B[Content Load Balancer: HAProxy on Local Node, Config: haproxy.cfg with Peer Endpoints]
-    B -->|P2P Distribution| C[IPFS Cluster: Version 1.0.5, Nodes: Self-Hosted on Raspberry Pi/PCs, Swarm Key: /key/swarm/psk/1.0.0/...]
-    C -->|Pins| D[Backend Service: Node.js v20, CID: Qm... (Pinned via Pinata CLI), Env Vars: IPFS_API=/ip4/127.0.0.1/tcp/5001]
-    D -->|OrbitDB/PubSub| E[Storage: IPFS v0.24, CID for DB: bafy..., Multi-Tenant via Sharding, Backed by Filecoin Deals]
-    D -->|HTTP| F[DID Service: DIDKit v0.3, Veramo v5, Resolver: ipfs://Qm... (Uniresolver Daemon on Local)]
-    F -->|Swarm Connect| G[Blockchain Node: Geth v1.13 Light Mode, Chain: Ethereum (or Polygon for Low-Cost), Peer Addr: /ip4/192.168.1.100/tcp/30303/p2p/...]
-    H[CI/CD: GitHub Actions Workflow: .github/workflows/ipfs-deploy.yml, Secrets: PINATA_API_KEY] -->|ipfs add & pin| C
-    I[Monitoring: Prometheus v2.53 Exporter for IPFS Metrics, Grafana v11.2 Dashboard CID: Qm..., Alerts: Latency > 1s via Local SMTP]
-    J[Secrets: Local Vault or OrbitDB, Paths: /did/keys (Encrypted with User Wallets)] -->|Mounts| D & F
-    K[Automation: n8n Local Instance, JWT: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..., Webhook: http://localhost:5678/webhook/phase-update] -->|API Calls| L[ClickUp: OAuth App Client ID M539PU4124AA4ZJ2W1P0YO8HVR1ZPUBH, Workspace: SaaS-DID Foundation Hub (Mirrored on IPFS)]
-```
+    A[User Device: Any Peer Node] -->|IPFS Gateway Access| B[Content Load Balancer]
+    B -->|P2P Distribution| C[IPFS Cluster v1.0.5]
+    C -->|Pins Content| D[Backend Service: Node.js v20]
+    D -->|OrbitDB/PubSub| E[Storage: IPFS v0.24]
+    D -->|HTTP API| F[DID Service: DIDKit v0.3]
+    F -->|Swarm Connect| G[Blockchain Node: Geth v1.13]
+    H[CI/CD: GitHub Actions] -->|IPFS Add & Pin| C
+    I[Monitoring: Prometheus v2.53] -->|Metrics Collection| C
+    J[Secrets: Local Vault] -->|Secure Access| D
+    J -->|Secure Access| F
+    K[Automation: n8n Local] -->|Webhook Triggers| D
+    
+    %% Styling for clarity
+    class A,B,C,D,E,F,G,H,I,J,K default-node
+    classDef default-node fill:#e1f5fe,stroke:#01579b,stroke-width:2px
 
 This setup ensures full sovereignty (users control their DID keys and data pins), decentralization (no central servers—rely on IPFS swarm), and manageability (simple commands like `ipfs pin add` for updates, with GitHub for versioned configs). Total costs near-zero beyond hardware/electricity. If we need a hybrid for initial testing, Akash Network offers decentralized compute leasing—let me know for a quick setup script.
