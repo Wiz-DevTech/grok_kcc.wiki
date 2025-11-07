@@ -111,6 +111,7 @@ Below is the **curated, production-ready tool stack** — organized by **phase**
 
 ## ClickUp-Specific Integration Strategy
 
+```mermaid
 graph TD
     A[GitHub Push] --> B(GitHub Action)
     B --> C[Update ClickUp Task Status via API]
@@ -119,6 +120,7 @@ graph TD
     E --> F[Post AI Summary as Comment]
     F --> G[ClickUp Brain: Suggest Next Task]
     G --> H[Auto-Create Subtask]
+```
 
 **Example Automation Flow**:
 > When **Phase 2 task "Refactor Auth Module"** is marked **Done** →  
