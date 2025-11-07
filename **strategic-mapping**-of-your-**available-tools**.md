@@ -22,7 +22,7 @@ Below is a **strategic mapping** of your **available tools** to the **project ph
 | **Excel & CSV** | Gap analysis, user migration, billing data | 1–3 | **Import to ClickUp Custom Fields** |
 | **Salesforce** | CRM for SaaS leads, churn tracking | 4+ | **API sync** (future) |
 
----
+
 
 ## ClickUp-Centric Workflow (Using Your Tools)
 
@@ -37,7 +37,7 @@ graph TD
     L[ClickUp Brain AI] --> M[Suggest next task → Auto-create]
 ```
 
----
+
 
 ## Recommended Active Tool Stack (From Your List)
 
