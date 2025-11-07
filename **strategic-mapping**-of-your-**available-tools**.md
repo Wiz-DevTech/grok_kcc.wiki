@@ -26,13 +26,13 @@ Below is a **strategic mapping** of your **available tools** to the **project ph
 
 ## ClickUp-Centric Workflow (Using Your Tools)
 
+
 ```mermaid
 graph TD
-   
     A[Project Spec in Confluence] --> B[Link in ClickUp Phase 1 Task]
     C[Figma Prototype] --> D[Embed in ClickUp Task]
     E[GitHub PR Merged] --> F[GitHub Action → Update ClickUp Status]
-    F[...] --> G[Slack: "Phase 2 Refactor Done!"]
+    F[Status Updated] --> G[Slack: Phase 2 Refactor Done!]
     H[Zoom Sprint Review] --> I[Recording → Google Drive → ClickUp]
     J[Excel Gap Analysis] --> K[CSV Import → ClickUp Custom Fields]
     L[ClickUp Brain AI] --> M[Suggest next task → Auto-create]
