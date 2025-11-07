@@ -28,6 +28,7 @@ Below is a **strategic mapping** of your **available tools** to the **project ph
 
 ```mermaid
 graph TD
+   
     A[Project Spec in Confluence] --> B[Link in ClickUp Phase 1 Task]
     C[Figma Prototype] --> D[Embed in ClickUp Task]
     E[GitHub PR Merged] --> F[GitHub Action → Update ClickUp Status]
